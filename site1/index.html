@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Реснота — Колбасы и мясные деликатесы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__tagline">Колбасы и мясные деликатесы</span>
+      <div class="topbar__actions">
+        <a href="#" class="topbar__icon" aria-label="Избранное">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="#" class="topbar__cart" aria-label="Корзина">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="topbar__cart-count">3</span>
+          <span class="topbar__cart-sum">6 540 ₽</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <!-- Logo -->
+      <a href="#" class="header__logo">
+        <div class="header__logo-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <circle cx="19" cy="19" r="18" stroke="#C8953A" stroke-width="1.5"/>
+            <text x="19" y="24" text-anchor="middle" font-family="Playfair Display" font-size="11" font-weight="700" fill="#C8953A">Р</text>
+          </svg>
+        </div>
+        <div class="header__logo-text">
+          <span class="header__logo-brand">РЕСНОТА</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="header__nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#" class="header__nav-link">О Ресноте</a>
+        <a href="#" class="header__nav-link">Каталог</a>
+        <a href="#" class="header__nav-link">Наши магазины</a>
+        <a href="#" class="header__nav-link">Контакты</a>
+      </nav>
+
+      <!-- Search -->
+      <div class="header__search">
+        <input type="text" class="header__search-input" placeholder="Поиск по сайту" aria-label="Поиск" />
+        <button class="header__search-btn" aria-label="Найти">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </div>
+
+      <!-- Burger Button (mobile) -->
+      <button class="burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MOBILE MENU ===================== -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__overlay" id="menu-overlay"></div>
+    <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
+      <div class="mobile-menu__header">
+        <span class="mobile-menu__brand">РЕСНОТА</span>
+        <button class="mobile-menu__close" id="menu-close" aria-label="Закрыть меню">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mobile-menu__search">
+        <input type="text" placeholder="Поиск по сайту" />
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <a href="#" class="mobile-menu__link">О Ресноте</a>
+      <a href="#" class="mobile-menu__link">Каталог</a>
+      <a href="#" class="mobile-menu__link">Наши магазины</a>
+      <a href="#" class="mobile-menu__link">Контакты</a>
+      <div class="mobile-menu__divider"></div>
+      <a href="#" class="mobile-menu__link mobile-menu__link--icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Избранное
+      </a>
+      <a href="#" class="mobile-menu__link mobile-menu__link--icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Корзина <span class="mobile-menu__badge">3</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ===================== HERO SLIDER ===================== -->
+  <section class="hero" aria-label="Главный баннер">
+    <div class="hero__slides">
+
+      <div class="hero__slide hero__slide--active">
+        <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1528607929212-2636ec44253e?w=1600&fit=crop&q=80')"></div>
+        <div class="hero__slide-overlay"></div>
+        <div class="container hero__content">
+          <h1 class="hero__title">Истина<br>в&nbsp;качестве</h1>
+          <p class="hero__desc">Компания «Реснота» производит более 100 видов продуктов питания: колбасные и мясные изделия, молоко, сметана, творог, хлебная и молочная продукция</p>
+          <a href="#" class="btn btn--primary hero__btn">Купить</a>
+        </div>
+      </div>
+
+      <div class="hero__slide">
+        <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&fit=crop&q=80')"></div>
+        <div class="hero__slide-overlay"></div>
+        <div class="container hero__content">
+          <h1 class="hero__title">Свежее<br>каждый день</h1>
+          <p class="hero__desc">Фермерские продукты прямо к вашему столу. Только натуральные ингредиенты без консервантов.</p>
+          <a href="#" class="btn btn--primary hero__btn">Смотреть каталог</a>
+        </div>
+      </div>
+
+      <div class="hero__slide">
+        <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&fit=crop&q=80')"></div>
+        <div class="hero__slide-overlay"></div>
+        <div class="container hero__content">
+          <h1 class="hero__title">Скидки<br>до&nbsp;30%</h1>
+          <p class="hero__desc">Специальные предложения на избранные категории товаров. Успейте воспользоваться!</p>
+          <a href="#" class="btn btn--primary hero__btn">Все акции</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="hero__arrow hero__arrow--prev" id="hero-prev" aria-label="Предыдущий слайд">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="hero__arrow hero__arrow--next" id="hero-next" aria-label="Следующий слайд">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <div class="hero__dots" role="tablist" aria-label="Слайды">
+      <button class="hero__dot hero__dot--active" data-index="0" role="tab" aria-label="Слайд 1" aria-selected="true"></button>
+      <button class="hero__dot" data-index="1" role="tab" aria-label="Слайд 2" aria-selected="false"></button>
+      <button class="hero__dot" data-index="2" role="tab" aria-label="Слайд 3" aria-selected="false"></button>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="categories section" aria-labelledby="cat-heading">
+    <div class="container">
+      <h2 class="sr-only" id="cat-heading">Категории товаров</h2>
+      <div class="categories__grid">
+
+        <a href="#" class="cat-card cat-card--large cat-card--meat">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Колбасные и мясные изделия</h3>
+            <p class="cat-card__price">Цена от 150 ₽</p>
+            <p class="cat-card__count">56 товаров</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--dairy">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Молочные продукты</h3>
+            <p class="cat-card__sub">Сыры, Десерты, Йогурты, Кисломолочная продукция, Молоко, Сметана, Творог, Творожная масса</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--seafood">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1519708227418-a8824cdfe4bc?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Морепродукты</h3>
+            <p class="cat-card__sub">Рыба, Икра, Креветки</p>
+          </div>
+        </a>
+
+
+        <a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%B2%D0%BE" target="_blank" rel="noopener noreferrer" class="cat-card cat-card--beer">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Пиво</h3>
+            <p class="cat-card__sub">Крафтовое пиво</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--large cat-card--frozen">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1425421598648-1e2a6c2f1e9b?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Замороженные продукты</h3>
+            <p class="cat-card__sub">Замороженные овощи, Замороженные фрукты</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--honey">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Мёд</h3>
+            <p class="cat-card__sub">Мёд горный, Мёд с облепихой, Мёд с черникой, Мёд с разнотравьем, Мёд цветочный</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--veggies">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1540420773420-3364772f4999?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Свежие овощи</h3>
+            <p class="cat-card__sub">Картофель, Огурцы, Помидоры</p>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card cat-card--fruits">
+          <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&fit=crop&q=80')"></div>
+          <div class="cat-card__body">
+            <h3 class="cat-card__title">Свежие фрукты</h3>
+            <p class="cat-card__sub">Сезонные яблоки</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section class="products section" aria-labelledby="prod-heading">
+    <div class="container">
+      <h2 class="sr-only" id="prod-heading">Товары</h2>
+
+      <!-- Tabs -->
+      <div class="products__tabs" role="tablist" aria-label="Фильтр товаров">
+        <button class="products__tab products__tab--active" role="tab" aria-selected="true" data-tab="hits">Хиты</button>
+        <button class="products__tab" role="tab" aria-selected="false" data-tab="sale">Скидки</button>
+        <button class="products__tab" role="tab" aria-selected="false" data-tab="new">Новинки</button>
+      </div>
+
+      <!-- Product Grid Wrapper -->
+      <div class="products__slider-wrapper">
+        <button class="products__arrow products__arrow--prev" aria-label="Назад">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <div class="products__grid" id="products-grid">
+
+          <article class="product-card">
+            <div class="product-card__img-wrap">
+              <span class="product-card__badge">Скидка</span>
+              <button class="product-card__fav" aria-label="В избранное">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=300&fit=crop&q=80" alt="Говядина кусок с/к" class="product-card__img" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">Говядина. кусок с/к</h3>
+              <p class="product-card__desc">Свинина, смесь посолочная (соль, нитрит натрия), коньяк, натуральные специи, сахао.</p>
+              <div class="product-card__pricing">
+                <span class="product-card__price">500 ₽</span>
+                <div class="product-card__old">
+                  <span class="product-card__old-price">660 ₽</span>
+                  <span class="product-card__discount">−24%</span>
+                  <span class="product-card__economy">Экономия 160 ₽</span>
+                </div>
+              </div>
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--sm">Купить</button>
+                <button class="btn btn--secondary btn--sm">В 1 клик</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__img-wrap">
+              <span class="product-card__badge">Скидка</span>
+              <button class="product-card__fav" aria-label="В избранное">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&fit=crop&q=80" alt="Говядина кусок с/к" class="product-card__img" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">Говядина. кусок с/к</h3>
+              <p class="product-card__desc">Свинина, смесь посолочная (соль, нитрит натрия), коньяк, натуральные специи, сахао.</p>
+              <div class="product-card__pricing">
+                <span class="product-card__price">500 ₽</span>
+                <div class="product-card__old">
+                  <span class="product-card__old-price">660 ₽</span>
+                  <span class="product-card__discount">−24%</span>
+                  <span class="product-card__economy">Экономия 160 ₽</span>
+                </div>
+              </div>
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--sm">Купить</button>
+                <button class="btn btn--secondary btn--sm">В 1 клик</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__img-wrap">
+              <span class="product-card__badge">Скидка</span>
+              <button class="product-card__fav" aria-label="В избранное">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=300&fit=crop&q=80" alt="Говядина кусок с/к" class="product-card__img" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">Говядина. кусок с/к</h3>
+              <p class="product-card__desc">Свинина, смесь посолочная (соль, нитрит натрия), коньяк, натуральные специи, сахао.</p>
+              <div class="product-card__pricing">
+                <span class="product-card__price">500 ₽</span>
+                <div class="product-card__old">
+                  <span class="product-card__old-price">660 ₽</span>
+                  <span class="product-card__discount">−24%</span>
+                  <span class="product-card__economy">Экономия 160 ₽</span>
+                </div>
+              </div>
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--sm">Купить</button>
+                <button class="btn btn--secondary btn--sm">В 1 клик</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__img-wrap">
+              <span class="product-card__badge">Скидка</span>
+              <button class="product-card__fav" aria-label="В избранное">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&fit=crop&q=80" alt="Говядина кусок с/к" class="product-card__img" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">Говядина. кусок с/к</h3>
+              <p class="product-card__desc">Свинина, смесь посолочная (соль, нитрит натрия), коньяк, натуральные специи, сахао.</p>
+              <div class="product-card__pricing">
+                <span class="product-card__price">500 ₽</span>
+                <div class="product-card__old">
+                  <span class="product-card__old-price">660 ₽</span>
+                  <span class="product-card__discount">−24%</span>
+                  <span class="product-card__economy">Экономия 160 ₽</span>
+                </div>
+              </div>
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--sm">Купить</button>
+                <button class="btn btn--secondary btn--sm">В 1 клик</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <button class="products__arrow products__arrow--next" aria-label="Вперёд">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT FORM ===================== -->
+  <section class="contact section" aria-labelledby="contact-heading">
+    <div class="container contact__inner">
+      <div class="contact__left">
+        <h2 class="contact__title" id="contact-heading">Есть вопросы?</h2>
+        <p class="contact__desc">Оставьте свои данные и наш менеджер свяжется с вами в ближайшее время.</p>
+      </div>
+      <div class="contact__logo-mark" aria-hidden="true">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <circle cx="45" cy="45" r="43" stroke="#C8953A" stroke-width="2"/>
+          <text x="45" y="55" text-anchor="middle" font-family="Playfair Display" font-size="30" font-weight="700" fill="#C8953A">Р</text>
+        </svg>
+      </div>
+      <div class="contact__form-wrap">
+        <div class="contact__form">
+          <div class="contact__row">
+            <input type="text" class="contact__input" placeholder="Ваше имя" aria-label="Ваше имя" />
+            <input type="tel" class="contact__input" placeholder="Телефон" aria-label="Телефон" />
+          </div>
+          <input type="email" class="contact__input contact__input--full" placeholder="E-mail" aria-label="E-mail" />
+          <label class="contact__checkbox">
+            <input type="checkbox" /> Даю согласие на рассылку рекламных материалов, акций и скидок
+          </label>
+          <label class="contact__checkbox">
+            <input type="checkbox" checked /> Даю согласие на обработку моих <a href="#" class="contact__link">персональных данных</a>
+          </label>
+          <button class="btn btn--gold contact__submit">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Подвал сайта">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <h4 class="footer__heading">Продукция</h4>
+        <a href="#" class="footer__link">Колбасные и мясные изделия</a>
+        <a href="#" class="footer__link">Молочные продукты</a>
+        <a href="#" class="footer__link">Морепродукты</a>
+        <a href="https://ru.wikipedia.org/wiki/Пиво" target="_blank" rel="noopener noreferrer" class="footer__link">Пиво</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">&nbsp;</h4>
+        <a href="#" class="footer__link">Замороженные продукты</a>
+        <a href="#" class="footer__link">Мёд</a>
+        <a href="#" class="footer__link">Свежие овощи</a>
+        <a href="#" class="footer__link">Свежие фрукты</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">О компании</h4>
+        <a href="#" class="footer__link">О Ресноте</a>
+        <a href="#" class="footer__link">Новости</a>
+        <a href="#" class="footer__link">Вакансии</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Наши магазины</h4>
+        <a href="#" class="footer__link">Адреса и режим работы</a>
+        <a href="#" class="footer__link">На карте</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Контакты</h4>
+        <a href="#" class="footer__link">Обратная связь</a>
+        <a href="#" class="footer__link">Оптовые покупатели</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span class="footer__copy">2016–2021 © ООО «ПД Реснота»</span>
+        <div class="footer__socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Facebook">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="ВКонтакте">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.719-2.695 4.482-.512.512-.743.675-1.022.675-.14 0-.341-.163-.341-.628V6.855c0-.558-.161-.806-.626-.806H9.642c-.35 0-.558.26-.558.507 0 .531.791.654.872 2.149v3.246c0 .707-.127.836-.407.836-.743 0-2.551-2.731-3.624-5.858-.209-.607-.42-.852-.981-.852H2.752c-.627 0-.752.295-.752.619 0 .581.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.852v-1.963c0-.626.133-.752.574-.752.324 0 .882.163 2.183 1.417 1.487 1.487 1.732 2.15 2.568 2.15h2.193c.626 0 .939-.313.759-.931-.197-.615-.907-1.51-1.849-2.569-.512-.604-1.277-1.254-1.51-1.579-.325-.418-.232-.604 0-.976.001.001 2.672-3.761 2.948-5.039z"/></svg>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Instagram">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+        <span class="footer__dev">Разработка и продвижение сайта — SEOabsolut</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Burger Menu ──────────────────────────────────────
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuClose = document.getElementById('menu-close');
+
+    function openMenu() {
+      mobileMenu.classList.add('is-open');
+      burgerBtn.classList.add('is-active');
+      burgerBtn.setAttribute('aria-expanded', 'true');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('is-open');
+      burgerBtn.classList.remove('is-active');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burgerBtn.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    // ── Hero Slider ──────────────────────────────────────
+    const slides = document.querySelectorAll('.hero__slide');
+    const dots   = document.querySelectorAll('.hero__dot');
+    let current  = 0;
+    let autoSlide;
+
+    function goTo(index) {
+      slides[current].classList.remove('hero__slide--active');
+      dots[current].classList.remove('hero__dot--active');
+      dots[current].setAttribute('aria-selected', 'false');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('hero__slide--active');
+      dots[current].classList.add('hero__dot--active');
+      dots[current].setAttribute('aria-selected', 'true');
+    }
+
+    function startAuto() { autoSlide = setInterval(() => goTo(current + 1), 5000); }
+    function resetAuto()  { clearInterval(autoSlide); startAuto(); }
+
+    document.getElementById('hero-next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+    document.getElementById('hero-prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { goTo(+dot.dataset.index); resetAuto(); }));
+    startAuto();
+
+    // ── Product Tabs ─────────────────────────────────────
+    document.querySelectorAll('.products__tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.products__tab').forEach(t => {
+          t.classList.remove('products__tab--active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('products__tab--active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // ── Sticky Header ────────────────────────────────────
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('header--scrolled', window.scrollY > 60);
+    }, { passive: true });
+  </script>
+</body>
+</html>
