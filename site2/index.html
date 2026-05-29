@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Реснота — Колбасы и мясные деликатесы</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-navbar" data-bs-offset="80">
+
+  <!-- ===================== TOAST уведомление ===================== -->
+  <!-- ГРУППА 2: Toast — временное всплывающее уведомление -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1200">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          ✅ Товар добавлен в корзину!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topbar">
+    <div class="container">
+      <div class="row align-items-center gx-3">
+        <div class="col">
+          <span class="topbar__tagline">Колбасы и мясные деликатесы</span>
+        </div>
+        <div class="col-auto">
+          <div class="d-flex align-items-center gap-3">
+            <!-- ГРУППА 2: Tooltip — подсказка при наведении -->
+            <a href="#" class="topbar__icon" aria-label="Избранное"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Избранные товары">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </a>
+            <!-- Кнопка открытия боковой корзины (Offcanvas) -->
+            <!-- ГРУППА 1: Offcanvas — выезжающая панель корзины -->
+            <a href="#" class="topbar__cart" aria-label="Корзина"
+               data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="topbar__cart-count">3</span>
+              <span class="topbar__cart-sum">6 540 ₽</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== OFFCANVAS: КОРЗИНА ===================== -->
+  <!-- ГРУППА 1: Offcanvas — выезжающая панель с любой стороны экрана -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header" style="background:var(--navy-dark); color:var(--white);">
+      <h5 class="offcanvas-title" id="cartOffcanvasLabel" style="font-family:var(--font-display);">Корзина</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+    <div class="offcanvas-body" style="background:var(--navy-deeper); color:var(--text-light);">
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+          <div class="d-flex align-items-center gap-3 p-3 rounded" style="background:rgba(255,255,255,0.05);">
+            <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=80&fit=crop&q=80" alt="" width="60" height="60" class="rounded object-fit-cover flex-shrink-0" />
+            <div class="flex-grow-1">
+              <div class="fw-600 small">Говядина кусок с/к</div>
+              <div class="small" style="color:var(--gold);">500 ₽ × 2</div>
+            </div>
+            <span class="fw-bold" style="color:var(--gold);">1 000 ₽</span>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="d-flex align-items-center gap-3 p-3 rounded" style="background:rgba(255,255,255,0.05);">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=80&fit=crop&q=80" alt="" width="60" height="60" class="rounded object-fit-cover flex-shrink-0" />
+            <div class="flex-grow-1">
+              <div class="fw-600 small">Колбаса копчёная</div>
+              <div class="small" style="color:var(--gold);">380 ₽ × 1</div>
+            </div>
+            <span class="fw-bold" style="color:var(--gold);">380 ₽</span>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:rgba(255,255,255,0.15);" />
+      <div class="d-flex justify-content-between mb-4">
+        <span>Итого:</span>
+        <strong style="color:var(--gold); font-size:1.1rem;">6 540 ₽</strong>
+      </div>
+      <button class="btn btn--gold w-100" onclick="showToast()">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR (Bootstrap) ===================== -->
+  <!-- ГРУППА 1: Адаптивная панель навигации с гамбургер-меню -->
+  <nav class="navbar navbar-expand-lg header" id="main-navbar" aria-label="Основная навигация">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand header__logo" href="#">
+        <div class="header__logo-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <circle cx="19" cy="19" r="18" stroke="#C8953A" stroke-width="1.5"/>
+            <text x="19" y="24" text-anchor="middle" font-family="Playfair Display" font-size="11" font-weight="700" fill="#C8953A">Р</text>
+          </svg>
+        </div>
+        <span class="header__logo-brand">РЕСНОТА</span>
+      </a>
+
+      <!-- Bootstrap Burger (toggler) -->
+      <button class="navbar-toggler border-0 burger" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarContent"
+              aria-controls="navbarContent" aria-expanded="false" aria-label="Открыть меню">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <!-- Collapsible Nav -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item">
+            <a class="nav-link header__nav-link active" aria-current="page" href="#hero-section">О Ресноте</a>
+          </li>
+          <!-- ГРУППА 1: Выпадающий список внутри меню -->
+          <li class="nav-item dropdown">
+            <a class="nav-link header__nav-link dropdown-toggle" href="#" id="catalogDropdown" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              Каталог
+            </a>
+            <ul class="dropdown-menu navbar-dropdown" aria-labelledby="catalogDropdown">
+              <li><a class="dropdown-item" href="#">Колбасные изделия</a></li>
+              <li><a class="dropdown-item" href="#">Молочные продукты</a></li>
+              <li><a class="dropdown-item" href="#">Морепродукты</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Все категории</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link header__nav-link" href="#categories-section">Наши магазины</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link header__nav-link" href="#contact-section">Контакты</a>
+          </li>
+        </ul>
+
+        <!-- Search -->
+        <div class="header__search d-none d-lg-flex">
+          <input type="text" class="header__search-input" placeholder="Поиск по сайту" aria-label="Поиск" />
+          <button class="header__search-btn" aria-label="Найти">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SLIDER (Bootstrap Carousel) ===================== -->
+  <!-- ГРУППА 4: Карусель / слайдер -->
+  <section id="hero-section" aria-label="Главный баннер">
+    <div id="heroCarousel" class="carousel slide carousel-fade hero" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner hero__slides">
+
+        <div class="carousel-item hero__slide active">
+          <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1528607929212-2636ec44253e?w=1600&fit=crop&q=80')"></div>
+          <div class="hero__slide-overlay"></div>
+          <div class="container hero__content">
+            <h1 class="hero__title">Истина<br>в&nbsp;качестве</h1>
+            <p class="hero__desc">Компания «Реснота» производит более 100 видов продуктов питания: колбасные и мясные изделия, молоко, сметана, творог, хлебная и молочная продукция</p>
+            <a href="#" class="btn btn--primary hero__btn">Купить</a>
+          </div>
+        </div>
+
+        <div class="carousel-item hero__slide">
+          <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&fit=crop&q=80')"></div>
+          <div class="hero__slide-overlay"></div>
+          <div class="container hero__content">
+            <h1 class="hero__title">Свежее<br>каждый день</h1>
+            <p class="hero__desc">Фермерские продукты прямо к вашему столу. Только натуральные ингредиенты без консервантов.</p>
+            <a href="#" class="btn btn--primary hero__btn">Смотреть каталог</a>
+          </div>
+        </div>
+
+        <div class="carousel-item hero__slide">
+          <div class="hero__slide-bg" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&fit=crop&q=80')"></div>
+          <div class="hero__slide-overlay"></div>
+          <div class="container hero__content">
+            <h1 class="hero__title">Скидки<br>до&nbsp;30%</h1>
+            <p class="hero__desc">Специальные предложения на избранные категории товаров. Успейте воспользоваться!</p>
+            <a href="#" class="btn btn--primary hero__btn">Все акции</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bootstrap carousel controls -->
+      <button class="carousel-control-prev hero__arrow hero__arrow--prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        <span class="visually-hidden">Предыдущий</span>
+      </button>
+      <button class="carousel-control-next hero__arrow hero__arrow--next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        <span class="visually-hidden">Следующий</span>
+      </button>
+
+      <!-- Bootstrap carousel indicators (dots) -->
+      <div class="carousel-indicators hero__dots">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="hero__dot active" aria-current="true" aria-label="Слайд 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" class="hero__dot" aria-label="Слайд 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" class="hero__dot" aria-label="Слайд 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ПРОГРЕСС-БАР ПОПУЛЯРНОСТИ ===================== -->
+  <!-- ГРУППА 4: Индикатор выполнения (прогресс-бар) -->
+  <section class="py-4" style="background:var(--navy-dark);" aria-label="Популярные категории">
+    <div class="container">
+      <div class="row align-items-center gy-2 gx-4">
+        <div class="col-12 col-md-auto mb-2 mb-md-0">
+          <span class="text-white-50 small fw-600" style="font-family:var(--font-body);letter-spacing:.05em;">ПОПУЛЯРНОСТЬ КАТЕГОРИЙ</span>
+        </div>
+        <div class="col">
+          <div class="row gy-2 gx-3">
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="d-flex justify-content-between small mb-1" style="color:rgba(255,255,255,.7);">
+                <span>Колбасные изделия</span><span style="color:var(--gold);">87%</span>
+              </div>
+              <div class="progress" style="height:6px;background:rgba(255,255,255,.1);">
+                <div class="progress-bar" role="progressbar" style="width:87%;background:var(--gold);" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="d-flex justify-content-between small mb-1" style="color:rgba(255,255,255,.7);">
+                <span>Молочные продукты</span><span style="color:var(--gold);">72%</span>
+              </div>
+              <div class="progress" style="height:6px;background:rgba(255,255,255,.1);">
+                <div class="progress-bar" role="progressbar" style="width:72%;background:var(--gold);" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="d-flex justify-content-between small mb-1" style="color:rgba(255,255,255,.7);">
+                <span>Морепродукты</span><span style="color:var(--gold);">58%</span>
+              </div>
+              <div class="progress" style="height:6px;background:rgba(255,255,255,.1);">
+                <div class="progress-bar" role="progressbar" style="width:58%;background:var(--gold);" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="d-flex justify-content-between small mb-1" style="color:rgba(255,255,255,.7);">
+                <span>Свежие овощи</span><span style="color:var(--gold);">44%</span>
+              </div>
+              <div class="progress" style="height:6px;background:rgba(255,255,255,.1);">
+                <div class="progress-bar" role="progressbar" style="width:44%;background:var(--gold);" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="categories section" id="categories-section" aria-labelledby="cat-heading">
+    <div class="container">
+      <h2 class="sr-only" id="cat-heading">Категории товаров</h2>
+
+      <!-- Bootstrap сетка категорий -->
+      <div class="row g-3 categories__grid">
+
+        <!-- Мясные — широкая карточка -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="#" class="cat-card cat-card--meat h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Колбасные и мясные изделия</h3>
+              <p class="cat-card__price">Цена от 150 ₽</p>
+              <p class="cat-card__count">56 товаров</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#" class="cat-card cat-card--dairy h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Молочные продукты</h3>
+              <p class="cat-card__sub">Сыры, Десерты, Йогурты</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#" class="cat-card cat-card--seafood h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1519708227418-a8824cdfe4bc?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Морепродукты</h3>
+              <p class="cat-card__sub">Рыба, Икра, Креветки</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="https://ru.wikipedia.org/wiki/Пиво" target="_blank" rel="noopener noreferrer" class="cat-card cat-card--beer h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Пиво</h3>
+              <p class="cat-card__sub">Крафтовое пиво</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Замороженные — широкая -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="#" class="cat-card cat-card--frozen h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1425421598648-1e2a6c2f1e9b?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Замороженные продукты</h3>
+              <p class="cat-card__sub">Замороженные овощи, Замороженные фрукты</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#" class="cat-card cat-card--honey h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Мёд</h3>
+              <p class="cat-card__sub">Горный, с облепихой, цветочный</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#" class="cat-card cat-card--veggies h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1540420773420-3364772f4999?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Свежие овощи</h3>
+              <p class="cat-card__sub">Картофель, Огурцы, Помидоры</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#" class="cat-card cat-card--fruits h-100">
+            <div class="cat-card__img" style="background-image: url('https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&fit=crop&q=80')"></div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">Свежие фрукты</h3>
+              <p class="cat-card__sub">Сезонные яблоки</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS (Bootstrap Tabs) ===================== -->
+  <!-- ГРУППА 3: Переключение между вкладками -->
+  <section class="products section" aria-labelledby="prod-heading">
+    <div class="container">
+      <h2 class="sr-only" id="prod-heading">Товары</h2>
+
+      <!-- Bootstrap Tabs -->
+      <ul class="nav products__tabs mb-4" id="productTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="products__tab active" id="hits-tab" data-bs-toggle="tab" data-bs-target="#hits-pane"
+                  type="button" role="tab" aria-controls="hits-pane" aria-selected="true">Хиты</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="products__tab" id="sale-tab" data-bs-toggle="tab" data-bs-target="#sale-pane"
+                  type="button" role="tab" aria-controls="sale-pane" aria-selected="false">Скидки</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="products__tab" id="new-tab" data-bs-toggle="tab" data-bs-target="#new-pane"
+                  type="button" role="tab" aria-controls="new-pane" aria-selected="false">Новинки</button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="productTabsContent">
+
+        <!-- Хиты -->
+        <div class="tab-pane fade show active" id="hits-pane" role="tabpanel" aria-labelledby="hits-tab">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <span class="product-card__badge">Скидка</span>
+                  <!-- ГРУППА 2: Popover — расширенная подсказка -->
+                  <button class="product-card__fav" aria-label="В избранное"
+                          data-bs-toggle="popover" data-bs-trigger="hover focus"
+                          data-bs-title="Избранное"
+                          data-bs-content="Добавить товар в список избранного">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=300&fit=crop&q=80" alt="Говядина кусок с/к" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Говядина. кусок с/к</h3>
+                  <p class="product-card__desc">Свинина, смесь посолочная (соль, нитрит натрия), коньяк, натуральные специи.</p>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">500 ₽</span>
+                    <div class="product-card__old">
+                      <span class="product-card__old-price">660 ₽</span>
+                      <span class="product-card__discount">−24%</span>
+                      <span class="product-card__economy">Экономия 160 ₽</span>
+                    </div>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                    <button class="btn btn--secondary btn--sm" data-bs-toggle="modal" data-bs-target="#quickBuyModal">В 1 клик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <span class="product-card__badge">Хит</span>
+                  <button class="product-card__fav" aria-label="В избранное"
+                          data-bs-toggle="popover" data-bs-trigger="hover focus"
+                          data-bs-title="Избранное" data-bs-content="Добавить в список избранного">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&fit=crop&q=80" alt="Колбаса копчёная" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Колбаса копчёная</h3>
+                  <p class="product-card__desc">Свинина, говядина, специи, натуральная оболочка. Традиционный рецепт.</p>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">380 ₽</span>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                    <button class="btn btn--secondary btn--sm" data-bs-toggle="modal" data-bs-target="#quickBuyModal">В 1 клик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <span class="product-card__badge">Скидка</span>
+                  <button class="product-card__fav" aria-label="В избранное"
+                          data-bs-toggle="popover" data-bs-trigger="hover focus"
+                          data-bs-title="Избранное" data-bs-content="Добавить в список избранного">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=300&fit=crop&q=80" alt="Буженина" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Буженина домашняя</h3>
+                  <p class="product-card__desc">Свинина запечённая с чесноком и специями. Без консервантов.</p>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">620 ₽</span>
+                    <div class="product-card__old">
+                      <span class="product-card__old-price">780 ₽</span>
+                      <span class="product-card__discount">−21%</span>
+                    </div>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                    <button class="btn btn--secondary btn--sm" data-bs-toggle="modal" data-bs-target="#quickBuyModal">В 1 клик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <button class="product-card__fav" aria-label="В избранное"
+                          data-bs-toggle="popover" data-bs-trigger="hover focus"
+                          data-bs-title="Избранное" data-bs-content="Добавить в список избранного">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&fit=crop&q=80" alt="Пастрами" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Пастрами говяжья</h3>
+                  <p class="product-card__desc">Говядина с пряными специями и тмином. Деликатес для ценителей.</p>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">890 ₽</span>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                    <button class="btn btn--secondary btn--sm" data-bs-toggle="modal" data-bs-target="#quickBuyModal">В 1 клик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div><!-- /hits-pane -->
+
+        <!-- Скидки -->
+        <div class="tab-pane fade" id="sale-pane" role="tabpanel" aria-labelledby="sale-tab">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <span class="product-card__badge">−30%</span>
+                  <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=300&fit=crop&q=80" alt="" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Говядина с/к акция</h3>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">350 ₽</span>
+                    <div class="product-card__old"><span class="product-card__old-price">500 ₽</span></div>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Новинки -->
+        <div class="tab-pane fade" id="new-pane" role="tabpanel" aria-labelledby="new-tab">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            <div class="col">
+              <article class="product-card h-100">
+                <div class="product-card__img-wrap">
+                  <span class="product-card__badge" style="background:var(--navy);">Новинка</span>
+                  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&fit=crop&q=80" alt="" class="product-card__img" loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__name">Колбаса фермерская</h3>
+                  <div class="product-card__pricing">
+                    <span class="product-card__price">460 ₽</span>
+                  </div>
+                  <div class="product-card__actions">
+                    <button class="btn btn--primary btn--sm" onclick="showToast()">Купить</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ACCORDION ===================== -->
+  <!-- ГРУППА 3: Accordion — группа сворачиваемых панелей -->
+  <section class="section" style="background:var(--white);" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <h2 class="section__title text-center mb-4" id="faq-heading">Часто задаваемые вопросы</h2>
+
+          <div class="accordion accordion--resnota" id="faqAccordion">
+
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="faq1-heading">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Как осуществляется доставка?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1-heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Доставка осуществляется по всему городу курьерской службой. Минимальная сумма заказа — 1 000 ₽. При заказе от 3 000 ₽ доставка бесплатна. Время доставки: 2–4 часа.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="faq2-heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Какие гарантии качества продуктов?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2-heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Все продукты «Реснота» проходят строгий контроль качества на производстве. Мы используем только натуральные ингредиенты без искусственных консервантов и красителей. Срок годности указан на каждой упаковке.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="faq3-heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Можно ли оформить оптовый заказ?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3-heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Да! Для оптовых покупателей предусмотрены специальные условия и скидки. Свяжитесь с нашим менеджером по телефону или через форму обратной связи — мы подготовим индивидуальное предложение.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="faq4-heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Как следить за акциями и скидками?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4-heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Подпишитесь на нашу рассылку через форму ниже или следите за обновлениями в социальных сетях. Все актуальные акции также отображаются в разделе «Скидки» на вкладках товаров выше.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ГРУППА 3: Collapse — «Читать далее» -->
+          <div class="mt-4 text-center">
+            <a href="#" class="collapse-link" data-bs-toggle="collapse" data-bs-target="#moreInfo"
+               aria-expanded="false" aria-controls="moreInfo">
+              Показать все вопросы <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="collapse mt-3" id="moreInfo">
+              <div class="accordion-body text-start rounded" style="background:rgba(27,47,82,0.05);border-left:3px solid var(--gold);">
+                <strong>Работаем ли вы в праздничные дни?</strong><br>
+                Да, все наши магазины работают в праздники без выходных. Уточните режим работы конкретного магазина по адресу на странице «Наши магазины».
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT FORM ===================== -->
+  <section class="contact section" id="contact-section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="row align-items-center gy-4 gx-lg-5 contact__inner">
+
+        <!-- Левая часть -->
+        <div class="col-12 col-md-4 col-lg-3">
+          <div class="contact__left">
+            <h2 class="contact__title" id="contact-heading">Есть вопросы?</h2>
+            <p class="contact__desc">Оставьте свои данные и наш менеджер свяжется с вами в ближайшее время.</p>
+          </div>
+        </div>
+
+        <!-- Логотип-марка -->
+        <div class="col-12 col-md-2 d-none d-md-flex justify-content-center">
+          <div class="contact__logo-mark" aria-hidden="true">
+            <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+              <circle cx="45" cy="45" r="43" stroke="#C8953A" stroke-width="2"/>
+              <text x="45" y="55" text-anchor="middle" font-family="Playfair Display" font-size="30" font-weight="700" fill="#C8953A">Р</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Форма -->
+        <div class="col-12 col-md-6 col-lg-7">
+          <div class="contact__form">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <input type="text" class="contact__input w-100" placeholder="Ваше имя" aria-label="Ваше имя" />
+              </div>
+              <div class="col-12 col-sm-6">
+                <input type="tel" class="contact__input w-100" placeholder="Телефон" aria-label="Телефон" />
+              </div>
+              <div class="col-12">
+                <input type="email" class="contact__input contact__input--full w-100" placeholder="E-mail" aria-label="E-mail" />
+              </div>
+              <div class="col-12">
+                <label class="contact__checkbox">
+                  <input type="checkbox" /> Даю согласие на рассылку рекламных материалов, акций и скидок
+                </label>
+              </div>
+              <div class="col-12">
+                <label class="contact__checkbox">
+                  <input type="checkbox" checked /> Даю согласие на обработку моих <a href="#" class="contact__link">персональных данных</a>
+                </label>
+              </div>
+              <div class="col-12">
+                <!-- ГРУППА 4: Spinner — анимированный индикатор загрузки -->
+                <button class="btn btn--gold contact__submit" id="submitBtn" onclick="handleSubmit(event)">
+                  <span id="submitText">Отправить</span>
+                  <span id="submitSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODAL: БЫСТРАЯ ПОКУПКА ===================== -->
+  <!-- ГРУППА 2: Modal — модальное (всплывающее) окно -->
+  <div class="modal fade" id="quickBuyModal" tabindex="-1" aria-labelledby="quickBuyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal--resnota">
+        <div class="modal-header">
+          <h5 class="modal-title" id="quickBuyModalLabel">Купить в 1 клик</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3" style="color:rgba(255,255,255,.7); font-size:14px;">Оставьте номер телефона, и наш менеджер перезвонит вам в течение 5 минут для оформления заказа.</p>
+          <input type="tel" class="contact__input w-100 mb-3" placeholder="+7 (___) ___-__-__" aria-label="Телефон" />
+          <input type="text" class="contact__input w-100" placeholder="Ваше имя" aria-label="Имя" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary btn--sm" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn--gold btn--sm" data-bs-dismiss="modal" onclick="showToast()">Перезвоните мне</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Подвал сайта">
+    <div class="container">
+      <div class="row gy-4 gx-3 footer__inner">
+
+        <div class="col-6 col-sm-4 col-md-2">
+          <h4 class="footer__heading">Продукция</h4>
+          <a href="#" class="footer__link d-block">Колбасные и мясные изделия</a>
+          <a href="#" class="footer__link d-block">Молочные продукты</a>
+          <a href="#" class="footer__link d-block">Морепродукты</a>
+          <a href="https://ru.wikipedia.org/wiki/Пиво" target="_blank" rel="noopener noreferrer" class="footer__link d-block">Пиво</a>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-2">
+          <h4 class="footer__heading">&nbsp;</h4>
+          <a href="#" class="footer__link d-block">Замороженные продукты</a>
+          <a href="#" class="footer__link d-block">Мёд</a>
+          <a href="#" class="footer__link d-block">Свежие овощи</a>
+          <a href="#" class="footer__link d-block">Свежие фрукты</a>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-2">
+          <h4 class="footer__heading">О компании</h4>
+          <a href="#" class="footer__link d-block">О Ресноте</a>
+          <a href="#" class="footer__link d-block">Новости</a>
+          <a href="#" class="footer__link d-block">Вакансии</a>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3">
+          <h4 class="footer__heading">Наши магазины</h4>
+          <a href="#" class="footer__link d-block">Адреса и режим работы</a>
+          <a href="#" class="footer__link d-block">На карте</a>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3">
+          <h4 class="footer__heading">Контакты</h4>
+          <a href="#" class="footer__link d-block">Обратная связь</a>
+          <a href="#" class="footer__link d-block">Оптовые покупатели</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <div class="row align-items-center gy-2 footer__bottom-inner">
+          <div class="col-12 col-md-auto">
+            <span class="footer__copy">2016–2021 © ООО «ПД Реснота»</span>
+          </div>
+          <div class="col-12 col-md-auto ms-md-auto">
+            <div class="footer__socials d-flex gap-3">
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Facebook">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="ВКонтакте">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.719-2.695 4.482-.512.512-.743.675-1.022.675-.14 0-.341-.163-.341-.628V6.855c0-.558-.161-.806-.626-.806H9.642c-.35 0-.558.26-.558.507 0 .531.791.654.872 2.149v3.246c0 .707-.127.836-.407.836-.743 0-2.551-2.731-3.624-5.858-.209-.607-.42-.852-.981-.852H2.752c-.627 0-.752.295-.752.619 0 .581.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.852v-1.963c0-.626.133-.752.574-.752.324 0 .882.163 2.183 1.417 1.487 1.487 1.732 2.15 2.568 2.15h2.193c.626 0 .939-.313.759-.931-.197-.615-.907-1.51-1.849-2.569-.512-.604-1.277-1.254-1.51-1.579-.325-.418-.232-.604 0-.976.001.001 2.672-3.761 2.948-5.039z"/></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Instagram">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-md-auto ms-md-auto">
+            <span class="footer__dev">Разработка и продвижение — SEOabsolut</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ── Инициализация Bootstrap компонентов ──────────────
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Tooltips (ГРУППА 2)
+      const tooltipEls = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+      tooltipEls.forEach(el => new bootstrap.Tooltip(el));
+
+      // Popovers (ГРУППА 2)
+      const popoverEls = document.querySelectorAll('[data-bs-toggle="popover"]');
+      popoverEls.forEach(el => new bootstrap.Popover(el));
+
+      // ScrollSpy — автоподсветка пунктов меню (ГРУППА 1)
+      const scrollSpy = new bootstrap.ScrollSpy(document.body, {
+        target: '#main-navbar',
+        offset: 80
+      });
+    });
+
+    // ── Toast — уведомление о добавлении в корзину ──────
+    function showToast() {
+      const toastEl = document.getElementById('cartToast');
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3000 });
+      toast.show();
+    }
+
+    // ── Spinner при отправке формы (ГРУППА 4) ──────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const text = document.getElementById('submitText');
+      const spinner = document.getElementById('submitSpinner');
+      btn.disabled = true;
+      text.textContent = 'Отправка...';
+      spinner.classList.remove('d-none');
+      setTimeout(() => {
+        btn.disabled = false;
+        text.textContent = 'Отправить';
+        spinner.classList.add('d-none');
+        showToast();
+        document.getElementById('cartToast').querySelector('.toast-body').textContent = '✅ Сообщение отправлено!';
+      }, 2000);
+    }
+
+    // ── Sticky Header ────────────────────────────────────
+    const navbar = document.getElementById('main-navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('header--scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Collapse link текст ─────────────────────────────
+    const moreInfoEl = document.getElementById('moreInfo');
+    moreInfoEl.addEventListener('show.bs.collapse', () => {
+      document.querySelector('[data-bs-target="#moreInfo"]').innerHTML =
+        'Скрыть <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>';
+    });
+    moreInfoEl.addEventListener('hide.bs.collapse', () => {
+      document.querySelector('[data-bs-target="#moreInfo"]').innerHTML =
+        'Показать все вопросы <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    });
+  </script>
+</body>
+</html>
